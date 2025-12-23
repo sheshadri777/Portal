@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo-icon">🎓</div>
+      <div>
+        <h2 class="logo-title">Student Portal</h2>
+        <p class="logo-sub">Engineering Department</p>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li class="active">Dashboard</li>
+      <li>Notes</li>
+      <li>Marks</li>
+      <li>Attendance</li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <h1>Dashboard</h1>
+    <p class="welcome">Welcome back! Here's your academic overview.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p class="stat-label">Total Notes</p>
+        <h2 id="totalNotes" class="stat-value">--</h2>
+        <div class="stat-icon">📘</div>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">Average Marks</p>
+        <h2 id="averageMarks" class="stat-value">--%</h2>
+        <div class="stat-icon">📈</div>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">Attendance</p>
+        <h2 id="attendance" class="stat-value">--%</h2>
+        <div class="stat-icon">📋</div>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-label">Pending Exams</p>
+        <h2 id="pendingExams" class="stat-value">--</h2>
+        <div class="stat-icon">📄</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+
+      <div class="card">
+        <h3>Recent Notes</h3>
+        <div id="recentNotes"></div>
+      </div>
+
+      <div class="card">
+        <h3>Quick Actions</h3>
+
+        <div class="action-btn primary">📘 Upload New Notes</div>
+        <div class="action-btn">📄 View Exam Results</div>
+        <div class="action-btn">📋 Check Attendance</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
