@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal - Login</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+    }
+
+    .login-box {
+      background: #161b22;
+      padding: 40px;
+      border-radius: 16px;
+      border: 1px solid #30363d;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .login-header .logo-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .login-header h1 {
+      font-size: 28px;
+      margin: 0 0 8px 0;
+      color: #ffffff;
+    }
+
+    .login-header p {
+      color: #9aa0a6;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .role-selector {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .role-btn {
+      flex: 1;
+      padding: 15px;
+      background: #1f242d;
+      border: 2px solid #30363d;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+      color: #9aa0a6;
+      font-weight: 600;
+    }
+
+    .role-btn:hover {
+      border-color: #4f46e5;
+    }
+
+    .role-btn.active {
+      background: #4f46e5;
+      border-color: #4f46e5;
+      color: white;
+    }
+
+    .login-form .form-group {
+      margin-bottom: 20px;
+    }
+
+    .login-form label {
+      display: block;
+      margin-bottom: 8px;
+      color: #e6e6e6;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 12px 16px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      color: #e6e6e6;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .login-form input:focus {
+      outline: none;
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+
+    .login-btn:hover {
+      background: #3d37d4;
+    }
+
+    .toggle-mode {
+      text-align: center;
+      margin-top: 20px;
+      color: #9aa0a6;
+      font-size: 14px;
+    }
+
+    .toggle-mode a {
+      color: #4f46e5;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .toggle-mode a:hover {
+      text-decoration: underline;
+    }
+
+    .error-message {
+      background: #ef4444;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+      font-size: 14px;
+    }
+
+    .demo-credentials {
+      margin-top: 25px;
+      padding: 15px;
+      background: #1f242d;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .demo-credentials h4 {
+      margin: 0 0 10px 0;
+      color: #e6e6e6;
+      font-size: 14px;
+    }
+
+    .demo-credentials p {
+      margin: 5px 0;
+      color: #9aa0a6;
+    }
+
+    .demo-credentials strong {
+      color: #4f46e5;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <div class="login-header">
+        <div class="logo-icon">🎓</div>
+        <h1 id="formTitle">Student Portal</h1>
+        <p>Engineering Department</p>
+      </div>
+
+      <div class="role-selector">
+        <div class="role-btn active" data-role="student" onclick="selectRole('student')">
+          👨‍🎓 Student
+        </div>
+        <div class="role-btn" data-role="teacher" onclick="selectRole('teacher')">
+          👩‍🏫 Teacher
+        </div>
+      </div>
+
+      <div class="error-message" id="errorMessage"></div>
+
+      <form class="login-form" id="loginForm">
+        <div class="form-group" id="nameGroup" style="display: none;">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" autocomplete="name" />
+        </div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" required autocomplete="username" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required autocomplete="current-password" />
+        </div>
+
+        <button type="submit" class="login-btn" id="submitBtn">Login</button>
+      </form>
+
+      <div class="toggle-mode">
+        <span id="toggleText">Don't have an account? <a onclick="toggleMode()">Sign Up</a></span>
+      </div>
+
+      <div class="demo-credentials" id="demoCredentials">
+        <h4>Demo Credentials:</h4>
+        <p><strong>Teacher:</strong> admin / admin123</p>
+        <p><strong>Student:</strong> Register to create account</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedRole = 'student';
+    let isSignUpMode = false;
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector(`[data-role="${role}"]`).classList.add('active');
+      hideError();
+    }
+
+    function toggleMode() {
+      isSignUpMode = !isSignUpMode;
+      const nameGroup = document.getElementById('nameGroup');
+      const submitBtn = document.getElementById('submitBtn');
+      const toggleText = document.getElementById('toggleText');
+      const formTitle = document.getElementById('formTitle');
+      const nameInput = document.getElementById('name');
+      
+      if (isSignUpMode) {
+        nameGroup.style.display = 'block';
+        nameInput.required = true;
+        submitBtn.textContent = 'Sign Up';
+        toggleText.innerHTML = 'Already have an account? <a onclick="toggleMode()">Login</a>';
+        formTitle.textContent = 'Create Account';
+      } else {
+        nameGroup.style.display = 'none';
+        nameInput.required = false;
+        submitBtn.textContent = 'Login';
+        toggleText.innerHTML = 'Don\'t have an account? <a onclick="toggleMode()">Sign Up</a>';
+        formTitle.textContent = 'Student Portal';
+      }
+      hideError();
+    }
+
+    function showError(message) {
+      const errorDiv = document.getElementById('errorMessage');
+      errorDiv.textContent = message;
+      errorDiv.style.display = 'block';
+    }
+
+    function hideError() {
+      document.getElementById('errorMessage').style.display = 'none';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const name = document.getElementById('name').value;
+
+      try {
+        if (isSignUpMode) {
+          // Registration
+          const response = await fetch('http://localhost:5000/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password, name, role: selectedRole })
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            alert('Account created successfully! Please login.');
+            toggleMode(); // Switch back to login mode
+            document.getElementById('loginForm').reset();
+          } else {
+            showError(data.message || 'Registration failed. Please try again.');
+          }
+        } else {
+          // Login
+          const response = await fetch('http://localhost:5000/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password, role: selectedRole })
+          });
+
+          const data = await response.json();
+
+          if (response.ok) {
+            // Store user info in localStorage
+            localStorage.setItem('user', JSON.stringify(data.user));
+            localStorage.setItem('token', data.token);
+
+            // Redirect based on role
+            if (data.user.role === 'teacher') {
+              window.location.href = 'teacher.html';
+            } else {
+              window.location.href = 'index.html';
+            }
+          } else {
+            showError(data.message || 'Login failed. Please check your credentials.');
+          }
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        showError('Unable to connect to server. Please make sure the server is running.');
+      }
+    });
+  </script>
+</body>
+</html>

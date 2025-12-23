@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo-icon">👩‍🏫</div>
+      <div>
+        <h2 class="logo-title">Teacher Portal</h2>
+        <p class="logo-sub" id="teacherName">Engineering Department</p>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li class="active">Classes</li>
+      <li>Students</li>
+      <li>Attendance</li>
+      <li>Notes</li>
+      <li>Exams</li>
+      <li>Marks</li>
+      <li onclick="logout()" style="color: #ef4444; cursor: pointer;">Logout</li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- Classes Section -->
+    <div id="classes-section" class="section active">
+      <h1>My Classes</h1>
+      <p class="welcome">Manage your classes and subjects.</p>
+
+      <button class="btn-primary" onclick="showAddClassModal()">+ Add New Class</button>
+
+      <div id="classesList" class="cards-grid"></div>
+    </div>
+
+    <!-- Students Section -->
+    <div id="students-section" class="section">
+      <h1>Students Management</h1>
+      <p class="welcome">Add and manage students in your classes.</p>
+
+      <button class="btn-primary" onclick="showAddStudentModal()">+ Add New Student</button>
+
+      <div class="card" style="margin-top: 20px;">
+        <h3>All Students</h3>
+        <div id="studentsList"></div>
+      </div>
+    </div>
+
+    <!-- Attendance Section -->
+    <div id="attendance-section" class="section">
+      <h1>Mark Attendance</h1>
+      <p class="welcome">Record student attendance for classes.</p>
+
+      <div class="form-group" style="max-width: 300px;">
+        <label>Select Class</label>
+        <select id="attendanceClassSelect" class="form-select" onchange="loadAttendanceStudents()">
+          <option value="">Select a class</option>
+        </select>
+      </div>
+
+      <div id="attendanceContainer"></div>
+    </div>
+
+    <!-- Notes Section -->
+    <div id="notes-section" class="section">
+      <h1>Send Notes</h1>
+      <p class="welcome">Upload and share study materials with students.</p>
+
+      <button class="btn-primary" onclick="showAddNoteModalTeacher()">+ Upload New Note</button>
+
+      <div class="card" style="margin-top: 20px;">
+        <h3>All Notes</h3>
+        <div id="teacherNotesList"></div>
+      </div>
+    </div>
+
+    <!-- Exams Section -->
+    <div id="exams-section" class="section">
+      <h1>Manage Exams</h1>
+      <p class="welcome">Create tests and exams, view submissions, and grade them.</p>
+
+      <button class="btn-primary" onclick="showCreateExamModal()">+ Create New Exam</button>
+
+      <div class="two-col" style="margin-top: 25px;">
+        <div class="card">
+          <h3>My Exams</h3>
+          <div id="examsList"></div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Submissions</h3>
+          <div id="recentSubmissions"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marks Section -->
+    <div id="marks-section" class="section">
+      <h1>Add Marks</h1>
+      <p class="welcome">Record exam results for students.</p>
+
+      <button class="btn-primary" onclick="showAddMarksModal()">+ Add Exam Marks</button>
+
+      <div class="card" style="margin-top: 20px;">
+        <h3>Recent Marks Entries</h3>
+        <div id="teacherMarksList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Class Modal -->
+  <div id="addClassModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeAddClassModal()">&times;</span>
+      <h2>Add New Class</h2>
+      <form id="addClassForm">
+        <div class="form-group">
+          <label>Class Name</label>
+          <input type="text" id="className" placeholder="e.g., Data Structures" required />
+        </div>
+        <div class="form-group">
+          <label>Subject Code</label>
+          <input type="text" id="classCode" placeholder="e.g., CS301" required />
+        </div>
+        <div class="form-group">
+          <label>Semester</label>
+          <input type="text" id="classSemester" placeholder="e.g., 6th Semester" required />
+        </div>
+        <button type="submit" class="btn-primary">Add Class</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Student Modal -->
+  <div id="addStudentModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeAddStudentModal()">&times;</span>
+      <h2>Add Student to Class</h2>
+      <form id="addStudentForm">
+        <div class="form-group">
+          <label>Select Class</label>
+          <select id="studentClassSelect" class="form-select" onchange="loadAvailableStudentsForClass()" required>
+            <option value="">Select a class</option>
+          </select>
+        </div>
+        <div id="studentSelectionContainer"></div>
+        <button type="submit" class="btn-primary">Add Selected Students to Class</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Note Modal -->
+  <div id="addNoteModalTeacher" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeAddNoteModalTeacher()">&times;</span>
+      <h2>Upload New Note</h2>
+      <form id="addNoteFormTeacher" enctype="multipart/form-data">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="noteTitle" required />
+        </div>
+        <div class="form-group">
+          <label>Select Class</label>
+          <select id="noteClassSelect" class="form-select" required>
+            <option value="">Select a class</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="noteDescription" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Upload File (PDF, DOC, PPT, etc.)</label>
+          <input type="file" id="noteFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" />
+          <p class="info-text" style="margin-top: 8px;">Optional: Upload a file to share with students</p>
+        </div>
+        <button type="submit" class="btn-primary">Upload Note</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Exam Modal -->
+  <div id="createExamModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+      <span class="close" onclick="closeCreateExamModal()">&times;</span>
+      <h2>Create New Exam</h2>
+      <form id="createExamForm">
+        <div class="form-group">
+          <label>Exam Title</label>
+          <input type="text" id="examTitle" placeholder="e.g., Mid Term Exam" required />
+        </div>
+        <div class="form-group">
+          <label>Select Class</label>
+          <select id="examClassSelect" class="form-select" required>
+            <option value="">Select a class</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Duration (minutes)</label>
+          <input type="number" id="examDuration" value="60" min="15" required />
+        </div>
+        <div class="form-group">
+          <label>Questions</label>
+          <div id="questionsContainer"></div>
+          <button type="button" class="btn-secondary" onclick="addQuestion()">+ Add Question</button>
+        </div>
+        <button type="submit" class="btn-primary">Create Exam</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Submissions Modal -->
+  <div id="viewSubmissionsModal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+      <span class="close" onclick="closeViewSubmissionsModal()">&times;</span>
+      <h2 id="submissionsTitle">Exam Submissions</h2>
+      <div id="submissionsList"></div>
+    </div>
+  </div>
+
+  <!-- Grade Submission Modal -->
+  <div id="gradeSubmissionModal" class="modal">
+    <div class="modal-content" style="max-width: 700px;">
+      <span class="close" onclick="closeGradeSubmissionModal()">&times;</span>
+      <h2>Grade Submission</h2>
+      <div id="gradeContent"></div>
+      <button class="btn-primary" onclick="submitGrades()">Submit Grades</button>
+    </div>
+  </div>
+
+  <!-- Add Marks Modal -->
+  <div id="addMarksModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeAddMarksModal()">&times;</span>
+      <h2>Add Exam Marks</h2>
+      <form id="addMarksForm">
+        <div class="form-group">
+          <label>Select Class</label>
+          <select id="marksClassSelect" class="form-select" onchange="loadStudentsForMarks()" required>
+            <option value="">Select a class</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Exam Name</label>
+          <input type="text" id="examName" placeholder="e.g., Mid Term" required />
+        </div>
+        <div class="form-group">
+          <label>Maximum Marks</label>
+          <input type="number" id="maxMarks" value="100" required />
+        </div>
+        <div id="studentMarksContainer"></div>
+        <button type="submit" class="btn-primary">Submit Marks</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="teacher.js"></script>
+</body>
+</html>

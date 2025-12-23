@@ -21,57 +21,165 @@
     <ul class="nav-links">
       <li class="active">Dashboard</li>
       <li>Notes</li>
+      <li>Exams</li>
       <li>Marks</li>
       <li>Attendance</li>
+      <li onclick="logout()" style="color: #ef4444; cursor: pointer;">Logout</li>
     </ul>
   </nav>
 
   <div class="container">
 
-    <h1>Dashboard</h1>
-    <p class="welcome">Welcome back! Here's your academic overview.</p>
+    <!-- Dashboard Section -->
+    <div id="dashboard-section" class="section active">
+      <h1>Dashboard</h1>
+      <p class="welcome">Welcome back! Here's your academic overview.</p>
 
-    <div class="stats-grid">
-      <div class="stat-card">
-        <p class="stat-label">Total Notes</p>
-        <h2 id="totalNotes" class="stat-value">--</h2>
-        <div class="stat-icon">📘</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <p class="stat-label">Total Notes</p>
+          <h2 id="totalNotes" class="stat-value">--</h2>
+          <div class="stat-icon">📘</div>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Average Marks</p>
+          <h2 id="averageMarks" class="stat-value">--%</h2>
+          <div class="stat-icon">📈</div>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Attendance</p>
+          <h2 id="attendance" class="stat-value">--%</h2>
+          <div class="stat-icon">📋</div>
+        </div>
+
+        <div class="stat-card">
+          <p class="stat-label">Pending Exams</p>
+          <h2 id="pendingExams" class="stat-value">--</h2>
+          <div class="stat-icon">📄</div>
+        </div>
       </div>
 
-      <div class="stat-card">
-        <p class="stat-label">Average Marks</p>
-        <h2 id="averageMarks" class="stat-value">--%</h2>
-        <div class="stat-icon">📈</div>
+      <div class="two-col">
+
+        <div class="card">
+          <h3>My Classes</h3>
+          <div id="myClasses"></div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Notes</h3>
+          <div id="recentNotes"></div>
+        </div>
+
       </div>
 
-      <div class="stat-card">
-        <p class="stat-label">Attendance</p>
-        <h2 id="attendance" class="stat-value">--%</h2>
-        <div class="stat-icon">📋</div>
-      </div>
-
-      <div class="stat-card">
-        <p class="stat-label">Pending Exams</p>
-        <h2 id="pendingExams" class="stat-value">--</h2>
-        <div class="stat-icon">📄</div>
+      <div class="card" style="margin-top: 25px;">
+        <h3>Quick Actions</h3>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+          <div class="action-btn primary" onclick="navigateTo('notes')">📘 View All Notes</div>
+          <div class="action-btn" onclick="navigateTo('marks')">📄 View Exam Results</div>
+          <div class="action-btn" onclick="navigateTo('attendance')">📋 Check Attendance</div>
+        </div>
       </div>
     </div>
 
-    <div class="two-col">
+    <!-- Notes Section -->
+    <div id="notes-section" class="section">
+      <h1>📘 My Notes</h1>
+      <p class="welcome">Access all your study materials and lecture notes sent by your teachers.</p>
 
-      <div class="card">
-        <h3>Recent Notes</h3>
-        <div id="recentNotes"></div>
+      <div class="notes-header">
+        <div class="search-box">
+          <input type="text" id="notesSearch" placeholder="Search notes by title or subject..." />
+        </div>
+      </div>
+
+      <div id="notesContainer" class="notes-list"></div>
+    </div>
+
+    <!-- Exams Section -->
+    <div id="exams-section" class="section">
+      <h1>📝 My Exams</h1>
+      <p class="welcome">Take exams and view your results.</p>
+
+      <div id="examsContainer" class="notes-list"></div>
+    </div>
+
+    <!-- Marks Section -->
+    <div id="marks-section" class="section">
+      <h1>📊 My Marks</h1>
+      <p class="welcome">View your exam results and performance analysis.</p>
+
+      <div class="marks-summary">
+        <div class="summary-card">
+          <h3 id="totalExams">0</h3>
+          <p>Total Exams</p>
+        </div>
+        <div class="summary-card highlight">
+          <h3 id="avgPercentage">0%</h3>
+          <p>Average Percentage</p>
+        </div>
+      </div>
+
+      <div class="marks-grid">
+        <div class="card">
+          <h3>All Results</h3>
+          <div id="marksTable"></div>
+        </div>
+
+        <div class="card">
+          <h3>Subject-wise Performance</h3>
+          <div id="subjectMarks"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attendance Section -->
+    <div id="attendance-section" class="section">
+      <h1>📋 My Attendance</h1>
+      <p class="welcome">Track your attendance across all subjects.</p>
+
+      <div class="attendance-summary">
+        <div class="att-card">
+          <h3 id="overallPercentage">0%</h3>
+          <p>Overall Attendance</p>
+          <div class="progress-bar">
+            <div id="overallProgress" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="att-stats">
+          <div class="att-stat-item">
+            <span class="att-label">Total Classes:</span>
+            <span id="totalClassesCount" class="att-value">0</span>
+          </div>
+          <div class="att-stat-item">
+            <span class="att-label">Attended:</span>
+            <span id="attendedCount" class="att-value">0</span>
+          </div>
+          <div class="att-stat-item">
+            <span class="att-label">Absent:</span>
+            <span id="absentCount" class="att-value">0</span>
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <h3>Quick Actions</h3>
-
-        <div class="action-btn primary">📘 Upload New Notes</div>
-        <div class="action-btn">📄 View Exam Results</div>
-        <div class="action-btn">📋 Check Attendance</div>
+        <h3>Subject-wise Attendance</h3>
+        <div id="attendanceTable"></div>
       </div>
+    </div>
 
+  </div>
+
+  <!-- Take Exam Modal -->
+  <div id="takeExamModal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+      <span class="close" onclick="closeTakeExamModal()">&times;</span>
+      <div id="examHeader"></div>
+      <div id="examContent"></div>
+      <button class="btn-primary" onclick="submitExam()">Submit Exam</button>
     </div>
   </div>
 
